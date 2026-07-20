@@ -5,7 +5,18 @@ from loguru import logger
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from backend.database.engine import Base, AsyncSessionLocal
-from backend.models.orm import KnowledgeDocument  # noqa: F401 – registers model
+from backend.models.orm import (  # noqa: F401 – registers all models with Base
+    User,
+    Question,
+    LLMResponse,
+    ConfidenceScore,
+    RetrievedDocument,
+    VerificationResult,
+    AnalysisResult,
+    KnowledgeDocument,
+    QueryFeedback,
+    SystemLog,
+)
 
 
 async def create_tables(engine: AsyncEngine) -> None:
